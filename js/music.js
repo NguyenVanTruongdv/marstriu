@@ -1,118 +1,42 @@
-
-/* Nhạc nền: phát YouTube qua IFrame API
+/* Nhạc nền: phát file MP3 tự host (không dùng YouTube nên không bao giờ hiện video)
+   Đặt file nhạc tại: audio/nhac-nen.mp3
    Bắt đầu khi khách bấm đồng xu
 */
 (function () {
-  const VIDEO_ID = 'sEe0n8lZXcE';
+  const SRC = 'audio/nhac-nen.mp3';
+  const VOLUME = 0.6;
 
-  let player = null;
-  let ready = false;
+  let audio = null;
   let wantPlay = false;
   let muted = false;
   let btn = null;
   let ctx = null;
 
-  /* Khung phát YouTube ẩn hoàn toàn */
-  const host = document.createElement('div');
-
-  host.setAttribute('aria-hidden', 'true');
-
-  host.style.cssText = `
-    position: fixed !important;
-    width: 1px !important;
-    height: 1px !important;
-    overflow: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    z-index: -9999 !important;
-    left: 0 !important;
-    top: 0 !important;
-  `;
-
-  const holder = document.createElement('div');
-
-  holder.style.cssText = `
-    width: 1px !important;
-    height: 1px !important;
-  `;
-
-  host.appendChild(holder);
-  document.body.appendChild(host);
-
-  /* Khởi tạo YouTube Player */
-  window.onYouTubeIframeAPIReady = function () {
-    player = new YT.Player(holder, {
-      width: '1',
-      height: '1',
-      videoId: VIDEO_ID,
-
-      playerVars: {
-        autoplay: 0,
-        controls: 0,
-        loop: 1,
-        playlist: VIDEO_ID,
-        playsinline: 1,
-        rel: 0,
-        modestbranding: 1,
-        disablekb: 1
-      },
-
-      events: {
-        onReady: function () {
-          ready = true;
-
-          player.setVolume(60);
-
-          if (muted) {
-            player.mute();
-          }
-
-          if (wantPlay) {
-            player.playVideo();
-          }
-        },
-
-        onStateChange: function (e) {
-          if (e.data === YT.PlayerState.ENDED) {
-            player.playVideo();
-          }
-        }
-      }
-    });
-  };
-
-  /* Tải YouTube IFrame API */
-  const s = document.createElement('script');
-
-  s.src = 'https://www.youtube.com/iframe_api';
-  s.async = true;
-
-  document.head.appendChild(s);
+  function getAudio() {
+    if (audio) return audio;
+    audio = new Audio(SRC);
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.volume = VOLUME;
+    audio.muted = muted;
+    audio.setAttribute('playsinline', '');
+    return audio;
+  }
 
   /* Nút bật / tắt nhạc */
   function addBtn() {
     if (btn) return;
 
     btn = document.createElement('button');
-
     btn.className = 'mbtn';
     btn.type = 'button';
     btn.textContent = '♪';
-
     btn.setAttribute('aria-label', 'Bật hoặc tắt nhạc');
 
     btn.onclick = function () {
       muted = !muted;
-
       btn.classList.toggle('off', muted);
-
-      if (player && ready) {
-        if (muted) {
-          player.mute();
-        } else {
-          player.unMute();
-        }
-      }
+      if (audio) audio.muted = muted;
     };
 
     document.body.appendChild(btn);
@@ -125,7 +49,6 @@
     [880, 1318.5, 1760].forEach(function (f, i) {
       const o = ctx.createOscillator();
       const g = ctx.createGain();
-
       const t = ctx.currentTime + i * 0.12;
 
       o.type = 'sine';
@@ -143,30 +66,28 @@
     });
   }
 
-  /* Bắt đầu phát nhạc khi khách bấm đồng xu */
+  /* Tạm dừng khi khách chuyển tab / khóa màn hình, quay lại thì phát tiếp */
+  document.addEventListener('visibilitychange', function () {
+    if (!audio || !wantPlay) return;
+    if (document.hidden) audio.pause();
+    else audio.play().catch(function () {});
+  });
+
+  /* Bắt đầu phát nhạc khi khách bấm đồng xu (phải gọi ngay trong lúc bấm) */
   window.Music = {
     start: function () {
       wantPlay = true;
 
       try {
-        ctx = ctx || new (
-          window.AudioContext ||
-          window.webkitAudioContext
-        )();
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.resume) ctx.resume();
+      } catch (e) {}
 
-        if (ctx.resume) {
-          ctx.resume();
-        }
-      } catch (e) { }
-
-      if (ready && player) {
-        player.playVideo();
-      }
+      getAudio().play().catch(function () {});
 
       addBtn();
     },
 
     chime: chime
   };
-
 })();
