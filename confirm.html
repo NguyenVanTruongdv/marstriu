@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Morico · Đã giữ chỗ cho bạn</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Be+Vietnam+Pro:wght@300;400&family=Shippori+Mincho:wght@500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="booth" viewBox="0 0 120 200">
+            <path d="M10 190V40q0-30 50-34 50 4 50 34v150z" fill="#8a1426" />
+            <path d="M18 186V44q0-22 42-26 42 4 42 26v142z" fill="#5a1020" />
+            <g fill="#f6efe0">
+                <rect x="28" y="34" width="26" height="40" rx="2" />
+                <rect x="66" y="34" width="26" height="40" rx="2" />
+                <rect x="28" y="82" width="26" height="40" rx="2" />
+                <rect x="66" y="82" width="26" height="40" rx="2" />
+                <rect x="28" y="130" width="26" height="50" rx="2" />
+                <rect x="66" y="130" width="26" height="50" rx="2" />
+            </g>
+        </symbol>
+        <symbol id="mai" viewBox="-20 -20 40 40">
+            <g fill="#e8b84a">
+                <circle cy="-11" r="7" />
+                <circle cx="10.5" cy="-3.4" r="7" />
+                <circle cx="6.5" cy="9" r="7" />
+                <circle cx="-6.5" cy="9" r="7" />
+                <circle cx="-10.5" cy="-3.4" r="7" />
+            </g>
+            <circle r="4" fill="#b8741a" />
+        </symbol>
+    </svg>
+    <header class="nav solid"><a href="index.html" class="logo"><svg>
+                <use href="#booth" />
+            </svg><span>Morico</span></a></header>
+
+    <main class="cf">
+        <div>
+            <p class="jp">ご予約ありがとうございます</p>
+            <h2 id="title">Một chỗ ngồi yên bình đã sẵn sàng</h2>
+            <p class="lead" id="sub">Chạm vào bao lì xì để mở thư xác nhận.</p>
+            <div class="env" id="env" tabindex="0" role="button" aria-label="Mở bao lì xì">
+                <div class="back"></div>
+                <div class="card"><svg width="50" height="50">
+                        <use href="#mai" />
+                    </svg></div>
+                <div class="front"></div>
+                <div class="flap"></div>
+                <svg class="seal">
+                    <use href="#mai" />
+                </svg>
+            </div>
+            <div class="detail" id="detail">
+                <p class="code" id="code"></p>
+                <dl id="dl"></dl>
+                <p style="margin-top:24px;font-size:.88rem;text-align:center">Morico sẽ gọi xác nhận qua số điện thoại
+                    của bạn.</p>
+                <p style="text-align:center;margin-top:22px"><a class="btn" href="index.html">Về trang chủ</a></p>
+            </div>
+        </div>
+    </main>
+    <script src="js/music.js"></script>
+    <script src="js/confirm.js"></script>
+</body>
+
+</html>

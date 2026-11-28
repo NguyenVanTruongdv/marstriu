@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi" class="lock">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Morico · Tết Yên — Giữ một đồng yên, giữ một lòng yên</title>
+    <meta name="description"
+        content="Tết Yên của Morico: chọn một thiệp Đồng Yên, gửi lời chúc nhẹ nhàng cho người thương, nhận ưu đãi và đặt bàn.">
+    <meta property="og:title" content="Morico · Tết Yên">
+    <meta property="og:description"
+        content="Giữ một đồng yên, giữ một lòng yên. Chọn thiệp, gửi lời chúc, nhận ưu đãi.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Be+Vietnam+Pro:wght@300;400;500&family=Shippori+Mincho:wght@500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <canvas id="petals" aria-hidden="true"></canvas>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="booth" viewBox="0 0 120 200">
+            <path d="M10 190V40q0-30 50-34 50 4 50 34v150z" fill="#2f5d62" />
+            <path d="M18 186V44q0-22 42-26 42 4 42 26v142z" fill="#1d3a40" />
+            <g class="booth-glass" fill="#f6efe0">
+                <rect x="28" y="34" width="26" height="40" rx="2" />
+                <rect x="66" y="34" width="26" height="40" rx="2" />
+                <rect x="28" y="82" width="26" height="40" rx="2" />
+                <rect x="66" y="82" width="26" height="40" rx="2" />
+                <rect x="28" y="130" width="26" height="50" rx="2" />
+                <rect x="66" y="130" width="26" height="50" rx="2" />
+            </g>
+            <g stroke="#c9a96a" stroke-width="1.5" fill="none">
+                <path d="M60 24v160M28 78h64M28 126h64" />
+            </g>
+            <circle cx="60" cy="14" r="3" fill="#c9a96a" />
+        </symbol>
+        <symbol id="mai" viewBox="-20 -20 40 40">
+            <g fill="#e8b84a">
+                <circle cy="-11" r="7" />
+                <circle cx="10.5" cy="-3.4" r="7" />
+                <circle cx="6.5" cy="9" r="7" />
+                <circle cx="-6.5" cy="9" r="7" />
+                <circle cx="-10.5" cy="-3.4" r="7" />
+            </g>
+            <circle r="4" fill="#b8741a" />
+        </symbol>
+        <symbol id="anh" viewBox="-20 -20 40 40">
+            <g fill="#f7d9dc">
+                <circle cy="-11" r="7" />
+                <circle cx="10.5" cy="-3.4" r="7" />
+                <circle cx="6.5" cy="9" r="7" />
+                <circle cx="-6.5" cy="9" r="7" />
+                <circle cx="-10.5" cy="-3.4" r="7" />
+            </g>
+            <circle r="3.5" fill="#d96b82" />
+        </symbol>
+    </svg>
+
+    <header class="nav" id="nav">
+        <a href="#top" class="logo"><svg>
+                <use href="#booth" />
+            </svg><span>Morico</span></a>
+        <nav><a href="#uudai" class="btn-sm">Mở lì xì</a></nav>
+    </header>
+
+    <!-- ===== MỞ ĐẦU: hoàng hôn phố Tết → bỏ đồng xu vào bốt điện thoại ===== -->
+    <section class="hero" id="top">
+        <div class="stick">
+            <div class="street">
+                <div class="moon-hero"></div>
+                <div class="bokeh" id="bokeh"></div>
+                <div id="trees" aria-hidden="true"></div>
+                <div class="lanterns" id="lanterns"></div>
+                <div class="crowd" id="crowd"></div>
+            </div>
+
+            <!-- cột xếp dọc: chữ → bốt → đồng xu -->
+            <div class="hero-col">
+                <div class="intro-text">
+                    <p class="small">Xuân Đinh Mùi 2027</p>
+                    <h1>Giữa muôn vàn náo nhiệt,<br>giữ một miền an yên</h1>
+                </div>
+                <div class="booth-wrap"><svg class="booth">
+                        <use href="#booth" />
+                    </svg></div>
+                <div class="coin-zone">
+                    <p class="hint">Hãy bấm vào đồng xu để bỏ đồng xu vào bốt điện thoại</p>
+                    <button class="coin" id="coin" type="button" aria-label="Bỏ đồng xu vào bốt điện thoại">
+                        <svg viewBox="-50 -50 100 100" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="cg" cx=".35" cy=".3" r=".9">
+                                    <stop offset="0" stop-color="#fff6d6" />
+                                    <stop offset=".55" stop-color="#e3c37a" />
+                                    <stop offset="1" stop-color="#a77c2e" />
+                                </radialGradient>
+                            </defs>
+                            <circle r="48" fill="url(#cg)" />
+                            <circle r="41" fill="none" stroke="#a77c2e" stroke-width="1.5" opacity=".7" />
+                            <!-- logo Morico -->
+                            <image href="img/morico-logo.png" x="-35" y="-36" width="70" height="72"
+                                preserveAspectRatio="xMidYMid meet" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="calm">
+                <svg class="cb tl" viewBox="0 0 300 260" aria-hidden="true">
+                    <path d="M0 30 C80 50 150 40 230 120" stroke="#6b4a32" stroke-width="5" fill="none"
+                        stroke-linecap="round" />
+                    <use href="#anh" x="60" y="25" width="40" height="40" />
+                    <use href="#anh" x="140" y="52" width="30" height="30" />
+                    <use href="#anh" x="200" y="100" width="34" height="34" />
+                    <use href="#anh" x="100" y="60" width="26" height="26" />
+                </svg><svg class="cb br" viewBox="0 0 300 260" aria-hidden="true">
+                    <path d="M300 230 C220 210 150 220 70 140" stroke="#6b4a32" stroke-width="5" fill="none"
+                        stroke-linecap="round" />
+                    <use href="#mai" x="200" y="205" width="40" height="40" />
+                    <use href="#mai" x="120" y="185" width="30" height="30" />
+                    <use href="#mai" x="60" y="125" width="34" height="34" />
+                    <use href="#mai" x="160" y="170" width="26" height="26" />
+                </svg>
+                <div class="calm-in">
+                    <svg class="mai-big">
+                        <use href="#anh" />
+                    </svg>
+                    <p class="jp">静かな春</p>
+                    <p class="slogan">Tết yên · Giữ một đồng yên, giữ một lòng yên</p>
+                    <h2>Chào mừng bạn đến Morico</h2>
+                    <p>A peaceful little world, in the heart of Tết.</p>
+                </div>
+                <div class="cue">Cuộn xuống</div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- ===== BƯỚC 2 · CHỌN THIỆP ĐỒNG YÊN + LỜI CHÚC, TẢI ẢNH ===== -->
+        <section class="sec thiep" id="thiep">
+            <div class="branch" aria-hidden="true"><svg viewBox="0 0 300 300" width="300">
+                    <path d="M0 40 C90 60 160 40 300 140" stroke="#6b4a32" stroke-width="5" fill="none" />
+                    <use href="#anh" x="80" y="40" width="34" height="34" />
+                    <use href="#anh" x="170" y="60" width="28" height="28" />
+                    <use href="#mai" x="240" y="115" width="32" height="32" />
+                </svg></div>
+            <div class="wrap">
+                <header class="sec-head rv">
+
+                    <h2>Chọn một bao lì xì Đồng Yên</h2>
+                    <p class="sub">Chọn bao lì xì bạn thích, thêm lời chúc nhẹ nhàng, rồi tải ảnh về đăng Story hoặc gửi
+                        cho
+                        bạn bè. Xong thì xuống dưới mở lì xì nhận ưu đãi.</p>
+                </header>
+
+                <div class="maker rv d1">
+                    <div class="pv">
+                        <canvas id="card" width="1080" height="1920" role="img"
+                            aria-label="Xem trước bao lì xì Đồng Yên"></canvas>
+                    </div>
+
+                    <div class="ctl">
+                        <div>
+                            <h3>1 · Chọn bao lì xì</h3>
+                            <div class="tpls" id="tpls"></div>
+                        </div>
+
+                        <div>
+                            <h3>2 · Lời chúc</h3>
+                            <div class="chips" id="chips"></div>
+                            <label class="fld">Hoặc viết lời chúc của riêng bạn
+                                <textarea id="wish" rows="3" maxlength="90"
+                                    placeholder="Viết vài dòng nhẹ nhàng…"></textarea>
+                            </label>
+                            <p class="count" id="cnt"></p>
+                            <div class="two-in">
+                                <label>Gửi tới (không bắt buộc)<input id="to" maxlength="24"
+                                        placeholder="Mẹ, Minh Anh, cả nhà…"></label>
+                                <label>Từ (không bắt buộc)<input id="from" maxlength="24"
+                                        placeholder="Tên của bạn"></label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3>3 · Lưu bao lì xì</h3>
+                            <div class="acts">
+                                <button class="btn" id="dl" type="button">Tải ảnh về</button>
+                                <button class="btn ghost" id="share" type="button" hidden>Chia sẻ</button>
+                            </div>
+                            <p class="note">Ảnh dạng Story (9:16), đăng thẳng lên TikTok, Facebook, Instagram hay gửi
+                                qua Zalo. Trên điện thoại, bấm Chia sẻ để lưu vào Ảnh hoặc mở Story ngay.</p>
+                            <a class="next" href="#uudai">Xong rồi? Mở lì xì nhận ưu đãi →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BA GÓC NHỎ ĐỂ Ở LẠI ===== -->
+        <section class="sec corners" id="goc">
+            <div class="wrap">
+                <header class="sec-head rv">
+                    <p class="eyebrow">Không gian</p>
+                    <h2>Ba góc nhỏ để ở lại</h2>
+                </header>
+                <div class="arches">
+                    <article class="arch rv">
+                        <img src="img/loi-tran-go.jpg" alt="Lối trần gỗ ánh vàng" loading="lazy">
+                        <h3>Lối trần gỗ ánh vàng</h3>
+                        <p>Dải trần gỗ thấp đèn vàng chạy dọc lối đi, sàn gạch nâu trầm lót dưới chân, cây xanh nghiêng
+                            mình bên khung kính. Đi qua từng lớp lá, tiếng phố nhỏ dần.</p>
+                    </article>
+                    <article class="arch rv d1">
+                        <img src="img/goc-cua-so-nang.jpg" alt="Góc cửa sổ nắng" loading="lazy">
+                        <h3>Góc cửa sổ nắng</h3>
+                        <p>Nắng xuân tràn qua ô kính lớn, rơi lên mặt bàn dài và những tán lá xanh mát. Ngồi đây với ly
+                            trà còn nghi ngút, thời gian cũng biết đi chậm lại.</p>
+                    </article>
+                    <article class="arch rv d2">
+                        <img src="img/hien-nha-sum-vay.jpg" alt="Hiên nhà sum vầy" loading="lazy">
+                        <h3>Hiên nhà sum vầy</h3>
+                        <p>Những mái nhà gỗ nhỏ nối nhau trên đầu, ánh đèn tường dịu như đèn hiên ngày Tết. Bàn gỗ đủ
+                            rộng cho cả nhà quây quần, chuyện cũ chuyện mới nối nhau; đầu năm có nhau là đủ đầy.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== THỰC ĐƠN ===== -->
+        <section class="sec menu" id="menu">
+            <div class="wrap">
+                <header class="sec-head rv">
+                    <p class="eyebrow">Thực đơn</p>
+                    <h2>Chọn món cho ngày Tết</h2>
+                    <p class="sub">Bấm vào vòng tròn để xem đồ ăn hoặc đồ uống.</p>
+                </header>
+                <div class="menu-tabs rv d1" role="tablist">
+                    <button class="mtab on" type="button" role="tab" aria-selected="true" data-m="food">
+                        <span class="mch">食</span><span>Đồ ăn</span>
+                    </button>
+                    <button class="mtab" type="button" role="tab" aria-selected="false" data-m="drink">
+                        <span class="mch">飲</span><span>Đồ uống</span>
+                    </button>
+                </div>
+                <div class="menu-grid" id="menuGrid"></div>
+            </div>
+        </section>
+
+        <!-- ===== BƯỚC 3 · MỞ BAO LÌ XÌ NHẬN 5% / 10% → ĐẶT BÀN ===== -->
+        <section class="sec book" id="uudai">
+            <div class="wrap">
+                <header class="sec-head light rv">
+
+                    <h2>Mở lì xì, nhận ưu đãi</h2>
+                    <p class="lead">Bấm vào bao lì xì để mở. Bạn sẽ nhận giảm 5% hoặc 10%, gắn cùng bàn bạn đặt.</p>
+                </header>
+
+                <div class="openwrap">
+                    <div class="env" id="env" tabindex="0" role="button" aria-label="Mở bao lì xì">
+                        <div class="back"></div>
+                        <div class="card">
+                            <p class="pct" id="pct"></p>
+                        </div>
+                        <div class="front"></div>
+                        <div class="flap"></div>
+                        <svg class="seal">
+                            <use href="#mai" />
+                        </svg>
+                    </div>
+                    <p class="envhint" id="envhint">Bấm vào bao lì xì để mở</p>
+                </div>
+
+                <div class="coupon" id="coupon" hidden>
+                    <p class="cl">Ưu đãi Tết Yên</p>
+                    <p class="cp" id="cpct"></p>
+                    <p class="cd" id="pdesc"></p>
+                    <div class="acts c">
+                        <a class="btn" href="#form">Đặt bàn với ưu đãi này</a>
+                    </div>
+                    <p class="ct" id="pterms"></p>
+                </div>
+
+                <form id="form" novalidate hidden>
+                    <h3 class="fh">Giữ chỗ cùng ưu đãi lì xì</h3>
+                    <p class="fcode">Ưu đãi kèm bàn đặt: <b id="fcode"></b></p>
+                    <label>Họ và tên<input name="name" required autocomplete="name"
+                            placeholder="Nguyễn Minh Anh"></label>
+                    <label>Số điện thoại<input name="phone" required inputmode="tel" autocomplete="tel"
+                            placeholder="0901 234 567"></label>
+                    <label>Chi nhánh<select name="branch" required>
+                            <option value="">Chọn chi nhánh</option>
+                            <option>Morico Lê Lợi · 30 Đại lộ Lê Lợi, Quận 1, TP. Hồ Chí Minh</option>
+                            <option>Morico mPlaza Saigon · 39 Đại lộ Lê Duẩn, Quận 1, TP. Hồ Chí Minh</option>
+                            <option>Morico Somerset Chancellor Court · 11 Mạc Đĩnh Chi, Quận 1, TP. Hồ Chí Minh</option>
+                            <option>Morico Vincom Center · 70–72 Lê Thánh Tôn, Quận 1, TP. Hồ Chí Minh</option>
+                            <option>Morico Saigon Pearl · 92 Nguyễn Hữu Cảnh, Bình Thạnh, TP. Hồ Chí Minh</option>
+                            <option>Morico Crescent Mall · 101 Tôn Đạt Tiên, Quận 7, TP. Hồ Chí Minh</option>
+                            <option>Morico Diamond Island · 1 Đường 104, Quận 2, TP. Hồ Chí Minh</option>
+                            <option>Miyama - Modern Tokyo Restaurant Cafe · 65 Lê Lợi, Quận 1, TP. Hồ Chí Minh</option>
+                        </select></label>
+                    <div class="row">
+                        <label>Ngày<input type="date" name="date" id="date" required></label>
+                        <label>Giờ<select name="time" required>
+                                <option value="">Chọn giờ</option>
+                                <option>10:30</option>
+                                <option>12:00</option>
+                                <option>14:00</option>
+                                <option>16:00</option>
+                                <option>18:00</option>
+                                <option>19:30</option>
+                            </select></label>
+                    </div>
+                    <label>Số lượng khách
+                        <div class="step"><button type="button" data-d="-1" aria-label="Giảm">−</button><input
+                                name="guests" id="guests" value="2" readonly><button type="button" data-d="1"
+                                aria-label="Tăng">+</button></div>
+                    </label>
+                    <label>Ghi chú<textarea name="note" rows="3"
+                            placeholder="Có người lớn tuổi, cần ghế trẻ em, tiệc sinh nhật…"></textarea></label>
+                    <p class="err" id="err" role="alert"></p>
+                    <button class="btn" type="submit">Giữ chỗ cho tôi</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <svg class="fl">
+            <use href="#booth" />
+        </svg>
+        <p class="jp">ありがとう · Cảm ơn bạn đã ghé</p>
+        <p class="slogan-f">Tết yên · Giữ một đồng yên, giữ một lòng yên</p>
+        <p>Morico · Chúc bạn một năm mới an yên.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/logo.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
