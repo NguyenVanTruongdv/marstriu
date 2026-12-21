@@ -15,6 +15,100 @@
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Be+Vietnam+Pro:wght@300;400;500&family=Shippori+Mincho:wght@500&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        #coin {
+            width: 2cm;
+            height: 2cm
+        }
+    </style>
+    <style>
+        .nav {
+            padding-top: 6px;
+            padding-bottom: 6px
+        }
+
+        .logo img,
+        img.fl {
+            width: 2cm;
+            height: 2cm;
+            object-fit: contain
+        }
+
+        img.fl {
+            display: block;
+            margin: 0 auto 20px
+        }
+    </style>
+    <style>
+        /* màu phần thực đơn, chữ đậm cho dễ đọc */
+        .menu {
+            background: #cdc2af
+        }
+
+        .menu h2,
+        .menu .dish h4 {
+            color: #5a1020
+        }
+
+        .menu .eyebrow,
+        .menu .sub,
+        .menu .dish p,
+        .menu .price {
+            color: #3d2a1c
+        }
+
+        .menu .mtab {
+            color: #5a1020;
+            border-color: #5a1020
+        }
+
+        .menu .mtab .mch {
+            color: #8a1426
+        }
+
+        .menu .dish {
+            border-color: rgba(90, 16, 32, .3)
+        }
+
+        .menu .thumb {
+            background: rgba(255, 255, 255, .45)
+        }
+
+        /* màu phần mở lì xì */
+        .book {
+            background: #c2754e
+        }
+
+        .book .lead,
+        .book .envhint {
+            color: #fffaf0
+        }
+
+        /* màu trang chào mừng */
+        .calm {
+            background: #f1d499
+        }
+
+        .calm:before {
+            display: none
+        }
+
+        /* màu trang bốt điện thoại */
+        .stick,
+        .street {
+            background: #a3aa7d
+        }
+
+        .intro-text,
+        .intro-text .small,
+        .nav:not(.solid) {
+            color: #262a17
+        }
+
+        .intro-text h1 {
+            text-shadow: none
+        }
+    </style>
 </head>
 
 <body>
@@ -60,9 +154,7 @@
     </svg>
 
     <header class="nav" id="nav">
-        <a href="#top" class="logo"><svg>
-                <use href="#booth" />
-            </svg><span>Morico</span></a>
+        <a href="#top" class="logo"><img src="img/morico-logo.png" alt="" width="76" height="76"><span>Morico</span></a>
         <nav><a href="#uudai" class="btn-sm">Mở lì xì</a></nav>
     </header>
 
@@ -87,7 +179,6 @@
                         <use href="#booth" />
                     </svg></div>
                 <div class="coin-zone">
-                    <p class="hint">Hãy bấm vào đồng xu để bỏ đồng xu vào bốt điện thoại</p>
                     <button class="coin" id="coin" type="button" aria-label="Bỏ đồng xu vào bốt điện thoại">
                         <svg viewBox="-50 -50 100 100" aria-hidden="true">
                             <defs>
@@ -100,7 +191,7 @@
                             <circle r="48" fill="url(#cg)" />
                             <circle r="41" fill="none" stroke="#a77c2e" stroke-width="1.5" opacity=".7" />
                             <!-- logo Morico -->
-                            <image href="img/morico-logo.png" x="-35" y="-36" width="70" height="72"
+                            <image href="img/morico-logo.png" x="-35.7" y="-35.7" width="71.4" height="71.4"
                                 preserveAspectRatio="xMidYMid meet" />
                         </svg>
                     </button>
@@ -327,9 +418,7 @@
     </main>
 
     <footer>
-        <svg class="fl">
-            <use href="#booth" />
-        </svg>
+        <img class="fl" src="img/morico-logo.png" alt="Morico">
         <p class="jp">ありがとう · Cảm ơn bạn đã ghé</p>
         <p class="slogan-f">Tết yên · Giữ một đồng yên, giữ một lòng yên</p>
         <p>Morico · Chúc bạn một năm mới an yên.</p>
@@ -339,7 +428,147 @@
 
     <script src="js/logo.js"></script>
     <script src="js/music.js"></script>
+    <script>
+        /* lá bạch quả bay thay cho cánh hoa; đổi SIZE để to / nhỏ */
+        (() => {
+            const SIZE = 1.6, img = new Image();
+            img.src = "data:image/png;base64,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";
+            const ctx = document.getElementById('petals').getContext('2d');
+            ctx.ellipse = (x, y, r) => {
+                const w = r * SIZE, h = w * img.height / img.width;
+                if (img.complete && img.width) ctx.drawImage(img, x - w / 2, y - h / 2, w, h);
+            };
+        })();
+    </script>
     <script src="js/main.js"></script>
+    <script>
+        /* Màn mở đầu: câu hỏi ngày Tết dồn dập → im lặng → đồng xu */
+        (() => {
+            /* [người hỏi, câu hỏi] : sửa / thêm ở đây */
+            const QS = [
+                ['Cô Ba', 'Bao giờ lấy chồng?'], ['Bác Tư', 'Lương tháng bao nhiêu?'], ['Dì Út', 'Khi nào có ngiu?'],
+                ['Mẹ', 'Sao chưa dẫn ai về?'], ['Chú Năm', 'Thưởng Tết được mấy tháng?'], ['Bà ngoại', 'Sao dạo này ốm thế?'],
+                ['Cậu Hai', 'Mua nhà chưa?'], ['Thím Sáu', 'Con nhà người ta có xe rồi đó!'], ['Bố', 'Công việc ổn định chưa?'],
+                ['Cô hàng xóm', 'Sao béo lên thế?'], ['Em họ', 'Lì xì em đâu?'], ['Bác Cả', 'Bao giờ sinh em bé?'],
+                ['Mẹ', 'Năm nay bao nhiêu tuổi rồi?'], ['Dì Út', 'Để dì giới thiệu cho nhé?'], ['Cô Ba', 'Vẫn chưa có ai à???']
+            ];
+            const css = `
+  .ask{position:fixed;inset:0;z-index:80;overflow:hidden;background:#0b0809;transition:background-color 1.2s}
+  .ask.reveal{background:transparent;pointer-events:none}
+  .ask.reveal p{opacity:0;transition:opacity .8s}
+  .ask-qs{position:absolute;inset:clamp(90px,15vh,130px) 3vw 290px;transition:opacity 1s}
+  .ask-q{position:absolute;width:max-content;max-width:min(78vw,360px);padding:10px 18px;border-radius:20px 20px 20px 4px;
+    background:#f6efe0;color:#5a1020;font:500 clamp(1rem,2.6vw,1.6rem)/1.3 'Be Vietnam Pro',sans-serif;
+    box-shadow:0 12px 30px rgba(0,0,0,.5);visibility:hidden}
+  .ask-q small{display:block;font-size:.6em;font-weight:400;opacity:.7}
+  .ask-q:nth-child(3n){background:#c8281e;color:#fff}
+  .ask-q:nth-child(4n){background:#e8b84a;color:#2b1a14}
+  .ask-q.on{visibility:visible;animation:askPop .3s cubic-bezier(.2,1.8,.4,1),askShake var(--s) linear .3s infinite}
+  @keyframes askPop{from{scale:.2}}
+  @keyframes askShake{0%,100%{transform:none}25%{transform:translate(-4px,2px) rotate(-2.5deg)}75%{transform:translate(4px,-2px) rotate(2.5deg)}}
+  .ask.spin .ask-qs{opacity:0}
+  .ask-calm{position:absolute;left:0;right:0;bottom:24px;display:flex;flex-direction:column;align-items:center;gap:14px;
+    padding:0 6vw;text-align:center;visibility:hidden;opacity:0;transition:opacity 1.2s,visibility 1.2s,bottom 1s}
+  .ask-calm.on{visibility:visible;opacity:1}
+  .ask.spin .ask-calm{bottom:30vh}
+  .ask-calm p{max-width:30ch;color:#f6efe0;font:italic 500 clamp(1.35rem,3.6vw,2.1rem)/1.35 'Cormorant Garamond',serif}
+  .ask-coin{order:2;width:2cm;height:2cm;padding:0;will-change:transform;flex:none;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#fff6d6,#e3c37a 55%,#a77c2e);box-shadow:0 0 50px rgba(255,220,140,.7)}
+  .ask-coin img{width:72%;height:72%;object-fit:contain}
+    @keyframes askSpin{to{transform:rotateY(360deg)}}
+  .ask-title{position:absolute;left:0;right:0;top:45%;z-index:1;margin:0;padding:0 7vw;text-align:center;color:#f6efe0;
+    font:italic 500 clamp(2rem,6vw,3.4rem)/1.25 'Cormorant Garamond',serif;text-shadow:0 2px 20px #000;
+    transition:top 1s,font-size 1s,opacity .8s;animation:askIn 1.2s ease}
+  .ask-title.up{top:3vh;font-size:clamp(1.4rem,4vw,2.2rem)}
+  .ask.spin .ask-title{opacity:0}
+  .ask-calm p span{display:block;margin-bottom:8px;font-size:.75em;color:#e3c37a}
+  @keyframes askIn{from{opacity:0}}
+  .ask-skip{position:absolute;right:16px;bottom:16px;background:none;border:0;color:#c9a96a;font:inherit;cursor:pointer;text-decoration:underline}`;
+            document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
+
+            const box = document.createElement('div');
+            box.className = 'ask';
+            box.innerHTML = `
+    <p class="ask-title">Ngày Tết, người ta thường hỏi…</p>
+    <div class="ask-qs">${QS.map(([n, q]) => `<div class="ask-q"><small>${n} hỏi</small>${q}</div>`).join('')}</div>
+    <div class="ask-calm">
+      <button class="ask-coin" type="button" aria-label="Bỏ đồng yên vào bốt điện thoại">
+        <img src="${window.MORICO_LOGO || 'img/morico-logo.png'}" alt=""></button>
+      <p><span>Còn bạn, Tết này bạn có ổn không?</span>Hãy bỏ đồng yên vào bốt điện thoại để tìm một chốn bình yên</p>
+    </div>
+    <button class="ask-skip" type="button">Bỏ qua</button>`;
+            document.body.append(box);
+
+            const timers = [], later = (fn, t) => timers.push(setTimeout(fn, t));
+            const title = box.querySelector('.ask-title');
+            later(() => title.classList.add('up'), 2200);
+            let at = 3200, gap = 800; /* càng về sau hỏi càng dồn dập */
+            box.querySelectorAll('.ask-q').forEach((q, i) => {
+                const x = [8, 92, 50][i % 3] + (Math.random() * 16 - 8);
+                const y = ((i * 7) % QS.length) / (QS.length - 1) * 100;
+                q.style.cssText = `left:${x}%;top:${y}%;translate:${-x}% ${-y}%;--s:${Math.max(.18, .5 - i * .025)}s`;
+                later(() => q.classList.add('on'), at);
+                at += gap; gap = Math.max(150, gap * .82);
+            });
+
+            const skip = box.querySelector('.ask-skip');
+            function showCoin() {
+                timers.forEach(clearTimeout);
+                skip.hidden = true;
+                title.classList.add('up');
+                box.querySelectorAll('.ask-q').forEach(q => q.classList.add('on'));
+                later(() => box.querySelector('.ask-calm').classList.add('on'), 600);
+            }
+            later(showCoin, at + 1800);
+            skip.onclick = showCoin;
+            /* XOAY: xoay tại chỗ, BAY: bay vào bốt (mili giây) */
+            const XOAY = 2800, BAY = 1200, DOC_LOI_CHAO = 4500;
+            const coinBtn = box.querySelector('.ask-coin');
+            coinBtn.onclick = () => {
+                const real = document.getElementById('coin');
+                const nhanh = matchMedia('(prefers-reduced-motion:reduce)').matches;
+                const xoay = nhanh ? 1100 : XOAY, bay = nhanh ? 100 : BAY;
+                coinBtn.disabled = true;
+                real.style.visibility = 'hidden';
+                box.classList.add('spin');
+                setTimeout(() => box.classList.add('reveal'), 900);
+
+                let t0, path, clicked = false;
+                requestAnimationFrame(function frame(now) {
+                    t0 = t0 || now;
+                    const t = now - t0;
+                    const u = Math.min(1, Math.max(0, (t - xoay) / bay));
+                    const e = u * u * (3 - 2 * u); /* rời đi và đáp xuống đều êm */
+                    /* một góc quay liên tục: đều tay, rồi nhanh dần khi bay, không khựng */
+                    const angle = nhanh ? 0 : t * .36 + Math.pow(Math.max(0, t - xoay) / bay, 2) * 540;
+
+                    if (u > 0 && !path) {
+                        const c = coinBtn.getBoundingClientRect(), d = document.querySelector('.booth').getBoundingClientRect();
+                        path = { x: d.left + d.width / 2 - (c.left + c.width / 2), y: d.top + d.height * .4 - (c.top + c.height / 2) };
+                    }
+                    let x = 0, y = 0;
+                    if (path) {
+                        x = path.x * e;
+                        y = path.y * e - Math.sin(Math.PI * e) * 70; /* bay theo đường vòng cung */
+                    }
+                    coinBtn.style.transform = `translate3d(${x}px,${y}px,0) perspective(600px) rotateY(${angle}deg) scale(${1 - .8 * e})`;
+                    coinBtn.style.opacity = u > .85 ? (1 - u) / .15 : 1;
+
+                    /* openDoor() mất 900ms mới tới bốt, nên gọi sớm để khớp lúc xu chui vào */
+                    if (!clicked && t >= xoay + bay - (nhanh ? 0 : 900)) {
+                        clicked = true;
+                        const next = document.getElementById('thiep'), scroll = next.scrollIntoView.bind(next);
+                        next.scrollIntoView = o => {
+                            next.scrollIntoView = scroll;
+                            setTimeout(() => { if (scrollY < 100) scroll(o); }, DOC_LOI_CHAO);
+                        };
+                        real.click();
+                    }
+                    u < 1 ? requestAnimationFrame(frame) : box.remove();
+                });
+            };
+        })();
+    </script>
 </body>
 
 </html>

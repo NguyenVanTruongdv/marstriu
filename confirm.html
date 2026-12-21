@@ -14,18 +14,6 @@
 <body>
     <canvas id="petals" aria-hidden="true"></canvas>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <symbol id="booth" viewBox="0 0 120 200">
-            <path d="M10 190V40q0-30 50-34 50 4 50 34v150z" fill="#8a1426" />
-            <path d="M18 186V44q0-22 42-26 42 4 42 26v142z" fill="#5a1020" />
-            <g fill="#f6efe0">
-                <rect x="28" y="34" width="26" height="40" rx="2" />
-                <rect x="66" y="34" width="26" height="40" rx="2" />
-                <rect x="28" y="82" width="26" height="40" rx="2" />
-                <rect x="66" y="82" width="26" height="40" rx="2" />
-                <rect x="28" y="130" width="26" height="50" rx="2" />
-                <rect x="66" y="130" width="26" height="50" rx="2" />
-            </g>
-        </symbol>
         <symbol id="mai" viewBox="-20 -20 40 40">
             <g fill="#e8b84a">
                 <circle cy="-11" r="7" />
@@ -37,9 +25,8 @@
             <circle r="4" fill="#b8741a" />
         </symbol>
     </svg>
-    <header class="nav solid"><a href="index.html" class="logo"><svg>
-                <use href="#booth" />
-            </svg><span>Morico</span></a></header>
+    <header class="nav solid"><a href="index.html" class="logo"><img src="img/morico-logo.png" alt="Morico"
+                style="width:2cm;height:2cm;object-fit:contain"><span>Morico</span></a></header>
 
     <main class="cf">
         <div>
@@ -67,6 +54,18 @@
         </div>
     </main>
     <script src="js/music.js"></script>
+    <script>
+        /* lá bạch quả bay thay cho cánh hoa; đổi SIZE để to / nhỏ */
+        (() => {
+            const SIZE = 1.6, img = new Image();
+            img.src = "data:image/png;base64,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";
+            const ctx = document.getElementById('petals').getContext('2d');
+            ctx.ellipse = (x, y, r) => {
+                const w = r * SIZE, h = w * img.height / img.width;
+                if (img.complete && img.width) ctx.drawImage(img, x - w / 2, y - h / 2, w, h);
+            };
+        })();
+    </script>
     <script src="js/confirm.js"></script>
 </body>
 
