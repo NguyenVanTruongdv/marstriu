@@ -442,7 +442,7 @@
     </script>
     <script src="js/main.js"></script>
     <script>
-        /* Màn mở đầu: câu hỏi ngày Tết dồn dập → im lặng → đồng xu */
+        /* Màn mở đầu: câu hỏi ngày Tết dồn dập → điện thoại đổ chuông → im lặng → đồng xu */
         (() => {
             /* [người hỏi, câu hỏi] : sửa / thêm ở đây */
             const QS = [
@@ -478,12 +478,29 @@
     @keyframes askSpin{to{transform:rotateY(360deg)}}
   .ask-title{position:absolute;left:0;right:0;top:45%;z-index:1;margin:0;padding:0 7vw;text-align:center;color:#f6efe0;
     font:italic 500 clamp(2rem,6vw,3.4rem)/1.25 'Cormorant Garamond',serif;text-shadow:0 2px 20px #000;
-    transition:top 1s,font-size 1s,opacity .8s;animation:askIn 1.2s ease}
+    opacity:0;transition:top 1s,font-size 1s,opacity .8s}
+  .ask-title.show{opacity:1}
   .ask-title.up{top:3vh;font-size:clamp(1.4rem,4vw,2.2rem)}
   .ask.spin .ask-title{opacity:0}
   .ask-calm p span{display:block;margin-bottom:8px;font-size:.75em;color:#e3c37a}
   @keyframes askIn{from{opacity:0}}
-  .ask-skip{position:absolute;right:16px;bottom:16px;background:none;border:0;color:#c9a96a;font:inherit;cursor:pointer;text-decoration:underline}`;
+  .ask-skip{position:absolute;right:16px;bottom:16px;background:none;border:0;color:#c9a96a;font:inherit;cursor:pointer;text-decoration:underline}
+
+  /* ===== điện thoại bàn đỏ, rung + đổ chuông (hiện trước các câu hỏi) ===== */
+  .ask-phone{position:absolute;left:50%;top:48%;z-index:3;translate:-50% -50%;width:min(280px,64vw);text-align:center;
+    visibility:hidden;opacity:0;transition:opacity .6s,visibility .6s;pointer-events:none}
+  .ask-phone.on{visibility:visible;opacity:1}
+  .ask-phone svg{width:100%;display:block;overflow:visible;
+    filter:drop-shadow(0 0 34px rgba(224,53,43,.6)) drop-shadow(0 18px 22px rgba(0,0,0,.65))}
+  .ph-handset{transform-box:fill-box;transform-origin:50% 100%}
+  .ph-ring path{fill:none;stroke:#ff7a64;stroke-width:5;stroke-linecap:round;opacity:0}
+  .ask-phone.buzz svg{animation:phBuzz .08s linear infinite alternate}
+  .ask-phone.buzz .ph-handset{animation:phHand .08s linear infinite alternate}
+  .ask-phone.buzz .ph-ring path{animation:phMark .3s ease-in-out infinite alternate}
+  .ph-hint{margin:22px 0 0;color:#e3c37a;font:italic 500 1.05rem 'Cormorant Garamond',serif;opacity:.9}
+  @keyframes phBuzz{from{transform:translate(-3px,0) rotate(-1.2deg)}to{transform:translate(3px,0) rotate(1.2deg)}}
+  @keyframes phHand{from{transform:translate(-2px,-5px) rotate(-3.5deg)}to{transform:translate(2px,-8px) rotate(3.5deg)}}
+  @keyframes phMark{from{opacity:.25}to{opacity:1}}`;
             document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
 
             const box = document.createElement('div');
@@ -491,6 +508,33 @@
             box.innerHTML = `
     <p class="ask-title">Ngày Tết, người ta thường hỏi…</p>
     <div class="ask-qs">${QS.map(([n, q]) => `<div class="ask-q"><small>${n} hỏi</small>${q}</div>`).join('')}</div>
+    <div class="ask-phone" aria-hidden="true">
+      <svg viewBox="0 0 220 190">
+        <!-- thân máy -->
+        <path d="M10 180 L34 112 Q38 102 50 102 H170 Q182 102 186 112 L210 180 Q212 188 202 188 H18 Q8 188 10 180Z" fill="#c8281e" stroke="#5a1020" stroke-width="3"/>
+        <path d="M26 176 L44 118 Q46 112 54 112 H166 Q174 112 176 118 L194 176Z" fill="#a3151f"/>
+        <!-- bàn phím -->
+        <g fill="#f6efe0">
+          <circle cx="88" cy="128" r="6"/><circle cx="110" cy="128" r="6"/><circle cx="132" cy="128" r="6"/>
+          <circle cx="88" cy="146" r="6"/><circle cx="110" cy="146" r="6"/><circle cx="132" cy="146" r="6"/>
+          <circle cx="88" cy="164" r="6"/><circle cx="110" cy="164" r="6"/><circle cx="132" cy="164" r="6"/>
+        </g>
+        <!-- giá đỡ tổ ong -->
+        <rect x="46" y="86" width="16" height="18" rx="3" fill="#5a1020"/>
+        <rect x="158" y="86" width="16" height="18" rx="3" fill="#5a1020"/>
+        <!-- vạch báo đang đổ chuông -->
+        <g class="ph-ring">
+          <path d="M14 34 Q4 52 12 70"/><path d="M26 40 Q18 52 24 64"/>
+          <path d="M206 34 Q216 52 208 70"/><path d="M194 40 Q202 52 196 64"/>
+        </g>
+        <!-- ống nghe -->
+        <g class="ph-handset">
+          <path d="M26 80 Q26 54 52 54 H168 Q194 54 194 80 V84 Q194 90 186 90 H166 Q158 90 158 82 V76 H62 V82 Q62 90 54 90 H34 Q26 90 26 84Z" fill="#e0352b" stroke="#5a1020" stroke-width="3"/>
+          <path d="M48 62 H172" stroke="#ff8a78" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        </g>
+      </svg>
+      <p class="ph-hint" hidden>Chạm vào màn hình để nghe chuông</p>
+    </div>
     <div class="ask-calm">
       <button class="ask-coin" type="button" aria-label="Bỏ đồng yên vào bốt điện thoại">
         <img src="${window.MORICO_LOGO || 'img/morico-logo.png'}" alt=""></button>
@@ -499,10 +543,55 @@
     <button class="ask-skip" type="button">Bỏ qua</button>`;
             document.body.append(box);
 
+            /* Tiếng chuông điện thoại "reng reng" (Web Audio, không cần file) */
+            const Ring = (() => {
+                let ac, master, iv, oscs = [], running = false;
+                const burst = (t, dur) => { /* một tràng chuông */
+                    master.gain.setValueAtTime(0, t);
+                    master.gain.linearRampToValueAtTime(.35, t + .02);
+                    master.gain.setValueAtTime(.35, t + dur);
+                    master.gain.linearRampToValueAtTime(0, t + dur + .03);
+                };
+                const cycle = () => { /* reng-reng ... nghỉ */
+                    const t = ac.currentTime + .05;
+                    burst(t, .38); burst(t + .5, .38);
+                };
+                return {
+                    start() {
+                        if (running) return;
+                        running = true;
+                        try {
+                            ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+                            ac.resume();
+                            master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+                            const trem = ac.createGain(); trem.gain.value = .5; trem.connect(master);
+                            const lfo = ac.createOscillator(); lfo.frequency.value = 24; /* rung nhanh như chuông búa */
+                            const lg = ac.createGain(); lg.gain.value = .5; lfo.connect(lg); lg.connect(trem.gain);
+                            [1400, 1750].forEach(f => { const o = ac.createOscillator(); o.type = 'square'; o.frequency.value = f; o.connect(trem); o.start(); oscs.push(o); });
+                            lfo.start(); oscs.push(lfo);
+                            cycle(); iv = setInterval(cycle, 1700);
+                            navigator.vibrate && navigator.vibrate([250, 150, 250, 1000, 250, 150, 250, 1000]);
+                        } catch (e) { }
+                    },
+                    /* trình duyệt chặn tự phát: chạm lần đầu thì mở khóa âm thanh */
+                    resume() { try { ac && ac.state === 'suspended' && ac.resume(); } catch (e) { } },
+                    blocked() { return !!ac && ac.state === 'suspended'; },
+                    stop() {
+                        running = false;
+                        clearInterval(iv);
+                        try { master.gain.cancelScheduledValues(0); master.gain.setValueAtTime(0, ac.currentTime); } catch (e) { }
+                        oscs.forEach(o => { try { o.stop(); } catch (e) { } }); oscs = [];
+                        navigator.vibrate && navigator.vibrate(0);
+                    }
+                };
+            })();
+
             const timers = [], later = (fn, t) => timers.push(setTimeout(fn, t));
             const title = box.querySelector('.ask-title');
-            later(() => title.classList.add('up'), 2200);
-            let at = 3200, gap = 800; /* càng về sau hỏi càng dồn dập */
+            const RING_MS = 5000, T0 = RING_MS + 700; /* điện thoại đổ chuông 5 giây, rồi mới tới câu hỏi */
+            later(() => title.classList.add('show'), T0);
+            later(() => title.classList.add('up'), T0 + 2200);
+            let at = T0 + 3200, gap = 800; /* càng về sau hỏi càng dồn dập */
             box.querySelectorAll('.ask-q').forEach((q, i) => {
                 const x = [8, 92, 50][i % 3] + (Math.random() * 16 - 8);
                 const y = ((i * 7) % QS.length) / (QS.length - 1) * 100;
@@ -512,15 +601,37 @@
             });
 
             const skip = box.querySelector('.ask-skip');
+            const phone = box.querySelector('.ask-phone'), hint = box.querySelector('.ph-hint');
+            let pulseIv;
+            function showPhone() {
+                phone.classList.add('on');
+                /* nhịp reng-reng: rung 0,93 giây rồi nghỉ, khớp với tiếng chuông */
+                const pulse = () => { phone.classList.add('buzz'); later(() => phone.classList.remove('buzz'), 930); };
+                pulse(); pulseIv = setInterval(pulse, 1700);
+                Ring.start();
+                setTimeout(() => { hint.hidden = !Ring.blocked(); }, 150);
+            }
+            function hidePhone() {
+                clearInterval(pulseIv);
+                Ring.stop();
+                phone.classList.remove('on', 'buzz');
+            }
             function showCoin() {
                 timers.forEach(clearTimeout);
+                hidePhone();
                 skip.hidden = true;
-                title.classList.add('up');
+                title.classList.add('show', 'up');
                 box.querySelectorAll('.ask-q').forEach(q => q.classList.add('on'));
                 later(() => box.querySelector('.ask-calm').classList.add('on'), 600);
             }
+            showPhone();
+            later(hidePhone, RING_MS);
             later(showCoin, at + 1800);
             skip.onclick = showCoin;
+
+            /* trình duyệt chặn tự phát tiếng: chạm / bấm phím lần đầu thì mở khóa âm thanh */
+            ['pointerdown', 'keydown'].forEach(ev => box.addEventListener(ev, () => { Ring.resume(); hint.hidden = true; }, { once: true }));
+
             /* XOAY: xoay tại chỗ, BAY: bay vào bốt (mili giây) */
             const XOAY = 2800, BAY = 1200, DOC_LOI_CHAO = 4500;
             const coinBtn = box.querySelector('.ask-coin');
